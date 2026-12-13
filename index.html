@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BADOLHAN — Portfolyo</title>
+<meta name="description" content="BADOLHAN - Video Editörü. Tüm linklerim tek sayfada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-outer: #322c4f;
+    --bg-inner: #181030;
+    --card: #eff0ec;
+    --card-hover: #ffffff;
+    --card-text: #101310;
+    --card-sub: #4d4a57;
+    --title: #ead9ff;
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, 0.78);
+    --accent: #d9bfff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    background: var(--bg-outer);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px 56px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 580px;
+  }
+
+  /* Kart içeriği — koyu mor panel */
+  .panel {
+    background: var(--bg-inner);
+    border-radius: 28px;
+    padding: 28px 24px 32px;
+    text-align: center;
+  }
+
+  /* Üstteki dönen GIF */
+  .banner {
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    line-height: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Avatar */
+  .avatar-ring {
+    width: 116px;
+    height: 116px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    padding: 4px;
+    background: var(--title);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  .avatar-ring img,
+  .avatar-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid var(--bg-inner);
+    background: #251c4a;
+  }
+  .avatar-fallback {
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    font-family: "Corben", serif;
+    color: var(--title);
+  }
+
+  h1 {
+    font-family: "Corben", serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--title);
+    letter-spacing: 0.3px;
+  }
+
+  .role {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text);
+  }
+
+  .bio {
+    margin: 14px auto 24px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-soft);
+    max-width: 440px;
+  }
+
+  /* Link kartları */
+  .links { display: flex; flex-direction: column; gap: 12px; }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--card-text);
+    text-decoration: none;
+    font-size: 15.5px;
+    font-weight: 700;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    text-align: left;
+  }
+  .link-card:hover {
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  }
+  .link-card:active { transform: translateY(0); }
+
+  .link-card .icon {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .link-card .label { flex: 1; min-width: 0; }
+  .link-card .sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--card-sub);
+    margin-top: 2px;
+  }
+  .link-card .arrow {
+    flex: 0 0 auto;
+    color: currentColor;
+    opacity: 0.75;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  /* —— Uygulama renkleri —— */
+
+  /* YouTube (öne çıkan) */
+  .link-card.featured {
+    background: linear-gradient(120deg, #ff3b3b, #d40000);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+  .link-card.featured:hover { background: linear-gradient(120deg, #ff5252, #e60000); }
+
+  /* Instagram */
+  .link-card.ig {
+    background: linear-gradient(120deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5);
+    color: #ffffff;
+  }
+  .link-card.ig:hover { filter: brightness(1.07); }
+
+  /* TikTok */
+  .link-card.tt {
+    background: linear-gradient(120deg, #000000, #161823);
+    border: 1px solid rgba(37, 244, 238, 0.35);
+    color: #ffffff;
+  }
+  .link-card.tt:hover { background: linear-gradient(120deg, #0d0f18, #24273a); }
+  .link-card.tt .icon { background: rgba(37, 244, 238, 0.22); }
+  .link-card.tt .sub { color: rgba(37, 244, 238, 0.9); }
+
+  /* X (Twitter) */
+  .link-card.x {
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+  .link-card.x:hover { background: #1a1d21; }
+
+  /* İletişim (Gmail) */
+  .link-card.mail {
+    background: linear-gradient(120deg, #1a73e8, #0d47a1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+  .link-card.mail:hover { background: linear-gradient(120deg, #2b7ef0, #1557b0); }
+
+  /* Renkli kartlarda ortak ayarlar */
+  .link-card.featured .icon,
+  .link-card.ig .icon,
+  .link-card.x .icon,
+  .link-card.mail .icon { background: rgba(255, 255, 255, 0.2); }
+
+  .link-card.featured .sub,
+  .link-card.ig .sub,
+  .link-card.x .sub,
+  .link-card.mail .sub { color: rgba(255, 255, 255, 0.78); }
+
+  footer {
+    margin-top: 26px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+  }
+  footer a { color: rgba(255, 255, 255, 0.85); text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    body { padding: 20px 12px 40px; }
+    .panel { padding: 22px 16px 26px; border-radius: 22px; }
+    h1 { font-size: 25px; }
+    .link-card { padding: 12px 14px; font-size: 14.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="container">
+  <div class="panel">
+
+    <!-- Dönen maymun GIF'i (işini tanımlıyor) -->
+    <div class="banner">
+      <img src="banner.gif" alt="Video editörü maymun">
+    </div>
+
+    <!-- Avatar: kendi fotoğrafını <img src="foto.jpg" alt="BADOLHAN"> ile değiştirebilirsin -->
+    <div class="avatar-ring">
+      <img src="avatar.jpg" alt="BADOLHAN">
+    </div>
+
+    <h1>BADOLHAN</h1>
+    <span class="role">İçerik Üreticisi • Video Editörü 🎬</span>
+
+    <p class="bio">
+      Daha iyi içerikler üretmene ve daha hızlı büyümene yardımcı oluyorum.
+      Tüm linklerim aşağıda 👇
+    </p>
+
+    <nav class="links">
+      <a class="link-card featured" href="https://www.youtube.com/@vfxbadolhan/videos" target="_blank" rel="noopener">
+        <span class="icon">🎬</span>
+        <span class="label">
+          VİDEOLARIM — KURGULADIĞIM İŞLER
+          <span class="sub">YouTube'daki tüm videolarım</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card ig" href="https://www.instagram.com/vfxbadolhan/" target="_blank" rel="noopener">
+        <span class="icon">📸</span>
+        <span class="label">
+          Instagram
+          <span class="sub">@vfxbadolhan</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card tt" href="https://www.tiktok.com/@vfxbadolhan" target="_blank" rel="noopener">
+        <span class="icon">🎵</span>
+        <span class="label">
+          TikTok
+          <span class="sub">@vfxbadolhan</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card x" href="https://x.com/vfxbadolhan" target="_blank" rel="noopener">
+        <span class="icon">𝕏</span>
+        <span class="label">
+          X (Twitter)
+          <span class="sub">@vfxbadolhan</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=vfxbadolhan@gmail.com" target="_blank" rel="noopener">
+        <span class="icon">✉️</span>
+        <span class="label">
+          İletişim
+          <span class="sub">Bana e-posta gönder</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+
+    <footer>
+      © 2026 BADOLHAN · <a href="#" onclick="alert('Gizlilik sayfası örneği'); return false;">Gizlilik</a>
+    </footer>
+
+  </div>
+</main>
+
+</body>
+</html>
